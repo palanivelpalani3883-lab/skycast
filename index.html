@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#eff6ff">
+    <meta
+      name="description"
+      content="SkyCast gives you live weather conditions and a five-day forecast for cities around the world."
+    >
+    <title>SkyCast — Live Weather Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#home" aria-label="SkyCast home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M13.2 27.8a8 8 0 0 1-.1-16 10.2 10.2 0 0 1 19.5 3.9 6.1 6.1 0 0 1-.5 12.1H13.2Z" fill="currentColor" opacity=".94"/>
+              <path d="m17 32 2-3m5 3 2-3m5 3 2-3" stroke="#F7B955" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">skycast<span>.</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="nav-link is-active" href="#home">Overview</a>
+          <a class="nav-link" href="#forecast">Forecast</a>
+          <a class="nav-link" href="#about">About</a>
+        </nav>
+
+        <div class="header-meta">
+          <span class="header-location">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>
+            <span id="header-location">Your location</span>
+          </span>
+          <span class="unit-pill" aria-label="Temperature unit: Celsius">°C</span>
+        </div>
+      </header>
+
+      <main id="home">
+        <section class="hero" aria-labelledby="page-title">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WEATHER DESK</p>
+            <h1 id="page-title">The sky, <span>at a glance.</span></h1>
+            <p class="hero-description">Real-time conditions and the days ahead, wherever life takes you.</p>
+          </div>
+
+          <form class="search-form" id="search-form" role="search" novalidate>
+            <label class="visually-hidden" for="city-input">Search for a city</label>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.8"></circle>
+              <path d="m16 16 4.2 4.2"></path>
+            </svg>
+            <input
+              id="city-input"
+              name="city"
+              type="search"
+              placeholder="Search any city..."
+              autocomplete="off"
+              aria-describedby="search-hint"
+            >
+            <span id="search-hint" class="visually-hidden">Enter a city name and press Enter or select Search.</span>
+            <button class="search-button" id="search-button" type="submit">
+              <span>Search</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+            </button>
+          </form>
+          <p class="search-feedback" id="search-feedback" role="status" aria-live="polite"></p>
+
+          <div class="quick-cities" aria-label="Popular cities">
+            <span class="quick-label">Popular:</span>
+            <button type="button" class="city-chip" data-city="Chennai">Chennai</button>
+            <button type="button" class="city-chip" data-city="London">London</button>
+            <button type="button" class="city-chip" data-city="Tokyo">Tokyo</button>
+            <button type="button" class="city-chip" data-city="New York">New York</button>
+          </div>
+        </section>
+
+        <section class="weather-section" aria-label="Weather information">
+          <div class="section-heading">
+            <div>
+              <p class="section-kicker">RIGHT NOW</p>
+              <h2>Current conditions</h2>
+            </div>
+            <p class="updated-label" id="updated-label">Live weather, worldwide</p>
+          </div>
+
+          <article class="current-card" id="current-card" aria-live="polite">
+            <div class="current-main">
+              <div class="current-place">
+                <span class="weather-overline">CURRENT WEATHER</span>
+                <h3 id="current-city">Find your forecast</h3>
+                <p id="current-country" class="current-country">Search a city to see what the sky is doing.</p>
+              </div>
+              <div class="current-reading">
+                <span class="current-icon" id="current-icon" aria-hidden="true">🌤️</span>
+                <div class="temperature-wrap">
+                  <span class="current-temperature" id="current-temperature">--</span>
+                  <span class="temperature-unit">°C</span>
+                </div>
+                <p id="current-condition" class="current-condition">Ready when you are</p>
+              </div>
+            </div>
+            <div class="current-divider"></div>
+            <div class="current-details">
+              <div class="detail-item">
+                <span class="detail-icon detail-high" aria-hidden="true">↑</span>
+                <span class="detail-label">High</span>
+                <strong id="current-high">--°</strong>
+              </div>
+              <div class="detail-item">
+                <span class="detail-icon detail-low" aria-hidden="true">↓</span>
+                <span class="detail-label">Low</span>
+                <strong id="current-low">--°</strong>
+              </div>
+              <div class="detail-item detail-source">
+                <span class="source-indicator" aria-hidden="true"></span>
+                <span class="detail-label">Data status</span>
+                <strong id="data-status">Waiting for a city</strong>
+              </div>
+            </div>
+            <div class="weather-state" id="weather-state" hidden>
+              <span class="loading-spinner" id="loading-spinner" aria-hidden="true"></span>
+              <span id="weather-message">Fetching weather information…</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="forecast-section" id="forecast" aria-labelledby="forecast-title">
+          <div class="section-heading forecast-heading">
+            <div>
+              <p class="section-kicker">PLAN AHEAD</p>
+              <h2 id="forecast-title">5-day forecast</h2>
+            </div>
+            <span class="forecast-timezone" id="forecast-timezone">Your week, simplified</span>
+          </div>
+          <div class="forecast-grid" id="forecast-grid" aria-live="polite">
+            <div class="forecast-empty" id="forecast-empty">Your five-day outlook will appear here.</div>
+          </div>
+        </section>
+
+        <section class="about-strip" id="about" aria-label="About SkyCast">
+          <span class="about-sparkle" aria-hidden="true">✳</span>
+          <p><strong>Weather, without the guesswork.</strong> SkyCast brings trusted global forecasts into one calm, clear view.</p>
+          <span class="powered-by">POWERED BY OPEN-METEO</span>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <a class="footer-brand" href="#home">skycast<span>.</span></a>
+        <p>Made for wherever the day takes you.</p>
+        <span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+      </footer>
+    </div>
+  </body>
+</html>
